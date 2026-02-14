@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Match | Single or Mingle? 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container">
+        <div class="heart">💖</div>
+        <div class="heart">💕</div>
+        <div class="heart">💘</div>
+        <div class="heart">💗</div>
+        <div class="heart">💓</div>
+        <div class="heart">💞</div>
+        <div class="heart">💝</div>
+    </div>
+
+    <main class="app-container">
+
+        <!-- PAGE 1: Intro -->
+        <section id="intro-screen" class="screen active">
+            <h1 class="title">Are you Single or Mingle? 💕</h1>
+            <div class="buttons-container">
+                <button class="btn btn-primary" onclick="handleSetup('single')">Single 💖</button>
+                <button class="btn btn-secondary" onclick="handleSetup('mingle')">Mingle 😏</button>
+            </div>
+        </section>
+
+        <!-- MINGLE REJECTION PAGE -->
+        <section id="mingle-screen" class="screen hidden">
+            <h1 class="title">What are you doing here?! 😤💔</h1>
+            <p class="subtitle">This is <b>singles-only</b> territory!</p>
+            <p class="funny-text">Go text your partner</p>
+            <button class="btn btn-outline" onclick="goToScreen('intro-screen')">Okay, going back... 🚶‍♂️</button>
+        </section>
+
+        <!-- PAGE 2: Gender Selection -->
+        <section id="gender-screen" class="screen hidden">
+            <h2 class="title">Relax... Cupid is on duty today 🏹💘</h2>
+            <p class="subtitle">I will help you find your Valentine 💕</p>
+            <p class="disclaimer">*No refunds if you fall too hard 😌*</p>
+
+            <h3 class="question-text">Are you a Boy or Girl? 💫</h3>
+            <div class="buttons-container">
+                <button class="btn btn-boy" onclick="startQuiz('boy')">Boy 💙</button>
+                <button class="btn btn-girl" onclick="startQuiz('girl')">Girl 💗</button>
+            </div>
+        </section>
+
+        <!-- QUIZ FLOW -->
+        <section id="quiz-screen" class="screen hidden">
+            <div class="quiz-progress">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <h2 id="quiz-question" class="question-title">Question text...</h2>
+            <div id="quiz-options" class="options-container">
+                <!-- Options injected by JS -->
+            </div>
+        </section>
+
+        <!-- LOADING / MATCHING -->
+        <section id="loading-screen" class="screen hidden center-content">
+            <div class="spinner">💘</div>
+            <p>Analyzing your heart's desires...</p>
+        </section>
+
+        <!-- FINAL: MATCH REVEAL & CHAT -->
+        <section id="result-screen" class="screen hidden">
+            <div class="match-card">
+                <div class="match-image-container">
+                    <img id="match-image" src="" alt="Your Match" class="match-img">
+                    <div class="match-badge">98% Match</div>
+                </div>
+                <h2 id="match-name" class="match-name">Your Valentine</h2>
+                <p id="match-title" class="match-title"
+                    style="font-size: 1.1rem; margin-bottom: 10px; font-weight: bold;"></p>
+
+                <div class="chat-interface" id="chat-box">
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Messages go here -->
+                    </div>
+                    <div class="chat-options" id="chat-options">
+                        <!-- Reply buttons go here -->
+                    </div>
+                </div>
+                <button id="restart-btn" class="btn btn-small hidden" onclick="location.reload()">Replay 💖</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
